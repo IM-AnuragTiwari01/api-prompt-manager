@@ -1,11 +1,27 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 from src.utils.db import Base, engine
 from src.users.router import user_route
 from src.prompt.router import prompt_route
 
-Base.metadata.create_all(engine) # as soon as our server starts it connects to db
+Base.metadata.create_all(engine)
 
 app = FastAPI(title="Document Summarizer Agent")
+
+# CORS configuration
+origins = [
+    "http://localhost:5173",
+    "https://ui-prompt-manager-b4zf.vercel.app",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(user_route)
 app.include_router(prompt_route)
