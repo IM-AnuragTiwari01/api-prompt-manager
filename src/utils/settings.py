@@ -5,7 +5,7 @@ class Settings(BaseSettings):
     DB_CONNECTION: str
     ALGORITHM: str
     EXP_TIME: int
-    SECRET_KEY: str 
+    SECRET: str 
 
 settings = Settings()
 
