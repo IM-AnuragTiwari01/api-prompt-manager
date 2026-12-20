@@ -21,4 +21,6 @@ def all_prompts(db: Session = Depends(get_db)):
 def get_prompt(prompt_id: str, db: Session = Depends(get_db)):
     return controller.get_prompt(prompt_id, db)
 
-
+@prompt_route.get("/get-latest-prompt", response_model=PromptResponseSchema)
+def get_latest_prompt(db: Session = Depends(get_db)):
+    return controller.get_latest_prompt(db)

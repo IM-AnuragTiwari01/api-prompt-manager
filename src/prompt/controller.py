@@ -1,3 +1,5 @@
+from pickle import GET
+
 from sqlalchemy.orm import Session
 from src.utils.db import get_db
 from src.prompt.dto import PromptRequestSchema
@@ -21,6 +23,14 @@ def all_prompts(db: Session):
 
 def get_prompt(prompt_id: str, db: Session):
     prompt = db.query(Prompts_DocSummary).filter(Prompts_DocSummary.id == prompt_id).first()
+
+    if not prompt:
+        raise HTTPException(status_code=404, detail="Prompt not found")
+
+    return prompt
+
+def get_latest_prompt(db: Session):
+    prompt = db.query(Prompts_DocSummary).order_by(Prompts_DocSummary.created_at.desc()).first()
 
     if not prompt:
         raise HTTPException(status_code=404, detail="Prompt not found")
