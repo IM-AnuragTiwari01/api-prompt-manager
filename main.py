@@ -14,6 +14,7 @@ app = FastAPI(title="Document Summarizer Agent")
 origins = [
     "http://localhost:5173",
     "https://ui-prompt-manager-b4zf.vercel.app",
+    "https://ui-prompt-manager.vercel.app",
 ]
 
 app.add_middleware(
