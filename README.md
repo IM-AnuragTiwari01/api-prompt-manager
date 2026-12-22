@@ -33,6 +33,8 @@ All endpoints are available under the `/project` and `/prompt` prefixes.
 | `DELETE` | `/project/delete-project/{project_id}` | Soft-delete a project and deactivate its prompts |
 | `POST` | `/project/restore-project/{project_id}` | Restore a project and reactivate its prompts |
 
+Creating a project returns its UUID in the response `id` field. The frontend can display this ID after creation and copy it to the clipboard; no additional backend endpoint is needed.
+
 ### Prompts
 
 | Method | Path | Description |

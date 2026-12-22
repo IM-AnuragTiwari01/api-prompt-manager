@@ -5,6 +5,7 @@ Update this frontend to work with the API Prompt Manager backend's project-based
 ## Product behavior
 
 - Users can create, view, edit, and soft-delete projects.
+- Users can copy a project's UUID after creating it and later from the project list/details.
 - Prompts belong to one project. Users can create, view, edit, and soft-delete prompts within a selected project.
 - A prompt can be moved to another active project while editing.
 - Inactive projects and prompts remain in API list responses. Show their status clearly and provide restore actions.
@@ -65,15 +66,21 @@ The backend returns these fields:
 
 The project shape applies to project responses; the prompt shape applies to prompt responses. Project `name` and `description`, and prompt `prompt` and `project_id`, are required on create. Update payloads can contain only the fields being changed.
 
+Project creation already returns the new project's UUID in the response `id` field. Do not add a backend endpoint for copying IDs.
+
 ## UI expectations
 
 - Provide a way to browse/select projects and view prompts filtered to the selected project.
 - Provide create and edit forms for both entity types. Prompt forms must submit the selected `project_id`.
+- After project creation, make the returned `id` easy to see and copy. Add a copy-ID action for existing projects too, so users can retrieve the UUID later.
+- Copy only the exact UUID (without labels or extra whitespace) using the browser clipboard API and show clear success/failure feedback. Keep the action keyboard accessible and use the frontend's existing toast/notification pattern if available.
+- If clipboard access is unavailable or denied, show the ID in selectable text so the user can copy it manually; do not report success when copying failed.
 - Display loading, empty, success, and error states. Surface API error details where available; do not silently swallow failed operations.
 - Clearly distinguish active and inactive items. Offer restore for inactive projects/prompts and soft-delete for active items.
 - Confirm destructive-looking delete actions and explain that deleting a project also deactivates its prompts.
 - After successful create/update/delete/restore actions, refresh or update affected data so project status and prompt lists stay in sync.
 - Keep the UI accessible and responsive, and add or update focused tests for the new flows using existing test conventions.
+- Add a focused test verifying the project UUID returned from project creation is displayed and the copy action writes that exact value to the clipboard, including clipboard failure feedback.
 
 ## Constraints
 
