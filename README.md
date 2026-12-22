@@ -14,9 +14,13 @@ Deleting a project sets its `is_active` flag to `false` and deactivates its prom
 
 ## Database upgrade
 
-The application creates missing tables at startup, but SQLAlchemy's `create_all` does not alter an existing table. The prompt table must be reset once to add the required `project_id` and `is_active` columns. This intentionally discards the old prompt records, as requested.
+The application creates missing tables at startup, but SQLAlchemy's `create_all` does not alter or rename existing tables.
 
-Before starting the updated application against an existing database, execute [`migrations/001_reset_prompt_table.sql`](./migrations/001_reset_prompt_table.sql) against that database. The application will recreate `prompts_docsummary` with its project foreign key on startup. Back up the database first if there is any chance the old prompt records are needed.
+- If the database has the current prompt schema (`project_id` and `is_active`) in `prompts_docsummary`, run [`migrations/002_rename_prompts_table.sql`](./migrations/002_rename_prompts_table.sql) before deploying the renamed model. This renames the table to `prompts` without deleting its records.
+- If the database still has the old schema without `project_id` and `is_active`, [`migrations/001_reset_prompt_table.sql`](./migrations/001_reset_prompt_table.sql) drops that table and its prompt records. Run it only if you accept losing those records; then deploy, and startup will create the new `prompts` table.
+- If there is no prompt table yet, deploy directly; startup creates `prompts`.
+
+Back up production data before running database migrations. Do not drop the `projects` table.
 
 ## API endpoints
 

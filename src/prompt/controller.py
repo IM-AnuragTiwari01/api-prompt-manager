@@ -5,7 +5,7 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
 from src.prompt.dto import PromptRequestSchema, PromptUpdateSchema
-from src.prompt.model import Prompts_DocSummary
+from src.prompt.model import Prompts
 from src.projects.model import Project
 
 
@@ -17,7 +17,7 @@ def upload_prompt(body: PromptRequestSchema, db: Session):
     if not project:
         raise HTTPException(status_code=404, detail="Active project not found")
 
-    new_prompt = Prompts_DocSummary(**body.model_dump())
+    new_prompt = Prompts(**body.model_dump())
 
     db.add(new_prompt)
     db.commit()
@@ -26,14 +26,14 @@ def upload_prompt(body: PromptRequestSchema, db: Session):
     return new_prompt
 
 def all_prompts(db: Session, project_id: Optional[UUID] = None):
-    query = db.query(Prompts_DocSummary)
+    query = db.query(Prompts)
     if project_id is not None:
-        query = query.filter(Prompts_DocSummary.project_id == project_id)
+        query = query.filter(Prompts.project_id == project_id)
     return query.all()
 
 
 def get_prompt(prompt_id: UUID, db: Session):
-    prompt = db.query(Prompts_DocSummary).filter(Prompts_DocSummary.id == prompt_id).first()
+    prompt = db.query(Prompts).filter(Prompts.id == prompt_id).first()
 
     if not prompt:
         raise HTTPException(status_code=404, detail="Prompt not found")
@@ -41,7 +41,7 @@ def get_prompt(prompt_id: UUID, db: Session):
     return prompt
 
 def get_latest_prompt(db: Session, project_id: Optional[UUID] = None):
-    query = db.query(Prompts_DocSummary)
+    query = db.query(Prompts)
     if project_id is not None:
         project = db.query(Project).filter(
             Project.id == project_id,
@@ -50,11 +50,11 @@ def get_latest_prompt(db: Session, project_id: Optional[UUID] = None):
         if not project:
             raise HTTPException(status_code=404, detail="Active project not found")
         query = query.filter(
-            Prompts_DocSummary.project_id == project_id,
-            Prompts_DocSummary.is_active.is_(True),
+            Prompts.project_id == project_id,
+            Prompts.is_active.is_(True),
         )
 
-    prompt = query.order_by(Prompts_DocSummary.created_at.desc()).first()
+    prompt = query.order_by(Prompts.created_at.desc()).first()
 
     if not prompt:
         raise HTTPException(status_code=404, detail="Prompt not found")

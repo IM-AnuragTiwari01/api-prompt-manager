@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from src.projects.dto import ProjectCreateSchema, ProjectUpdateSchema
 from src.projects.model import Project
-from src.prompt.model import Prompts_DocSummary
+from src.prompt.model import Prompts
 
 
 def create_project(body: ProjectCreateSchema, db: Session):
@@ -46,10 +46,10 @@ def update_project(project_id: UUID, body: ProjectUpdateSchema, db: Session):
 def delete_project(project_id: UUID, db: Session):
     project = get_project(project_id, db)
     project.is_active = False
-    db.query(Prompts_DocSummary).filter(
-        Prompts_DocSummary.project_id == project.id,
+    db.query(Prompts).filter(
+        Prompts.project_id == project.id,
     ).update(
-        {Prompts_DocSummary.is_active: False},
+        {Prompts.is_active: False},
         synchronize_session="fetch",
     )
     db.commit()
@@ -60,10 +60,10 @@ def delete_project(project_id: UUID, db: Session):
 def restore_project(project_id: UUID, db: Session):
     project = get_project(project_id, db)
     project.is_active = True
-    db.query(Prompts_DocSummary).filter(
-        Prompts_DocSummary.project_id == project.id,
+    db.query(Prompts).filter(
+        Prompts.project_id == project.id,
     ).update(
-        {Prompts_DocSummary.is_active: True},
+        {Prompts.is_active: True},
         synchronize_session="fetch",
     )
     db.commit()

@@ -4,8 +4,8 @@ from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Text, UUID, text
 from sqlalchemy.sql import func
 
 
-class Prompts_DocSummary(Base):
-    __tablename__ = "prompts_docsummary"
+class Prompts(Base):
+    __tablename__ = "prompts"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True)
     prompt = Column(Text, nullable=False)
