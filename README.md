@@ -41,6 +41,7 @@ All endpoints are available under the `/project` and `/prompt` prefixes.
 | `GET` | `/prompt/all-prompts` | List prompts; optionally filter with `?project_id={project_id}` |
 | `GET` | `/prompt/get-prompt/{prompt_id}` | Retrieve a prompt |
 | `GET` | `/prompt/get-latest-prompt` | Retrieve the most recently created prompt |
+| `GET` | `/prompt/get-latest-prompt/{project_id}` | Retrieve the most recently created active prompt for a project |
 | `PUT` | `/prompt/update-prompt/{prompt_id}` | Update the supplied `prompt` and/or `project_id` |
 | `DELETE` | `/prompt/delete-prompt/{prompt_id}` | Soft-delete a prompt |
 | `POST` | `/prompt/restore-prompt/{prompt_id}` | Restore a prompt if its project is active |

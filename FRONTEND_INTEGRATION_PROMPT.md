@@ -36,6 +36,7 @@ Use the frontend's existing API client and base URL configuration. The backend s
 | `GET` | `/prompt/all-prompts` | Optional `?project_id=<UUID>` | Prompt array, including inactive |
 | `GET` | `/prompt/get-prompt/{prompt_id}` | — | Prompt |
 | `GET` | `/prompt/get-latest-prompt` | — | Most recently created prompt |
+| `GET` | `/prompt/get-latest-prompt/{project_id}` | — | Most recently created active prompt for the project |
 | `PUT` | `/prompt/update-prompt/{prompt_id}` | `{"prompt":"..."}` and/or `{"project_id":"<UUID>"}` | Updated prompt |
 | `DELETE` | `/prompt/delete-prompt/{prompt_id}` | — | Inactive prompt |
 | `POST` | `/prompt/restore-prompt/{prompt_id}` | — | Active prompt, only if its project is active |

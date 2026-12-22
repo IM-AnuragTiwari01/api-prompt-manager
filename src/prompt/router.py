@@ -31,6 +31,11 @@ def get_latest_prompt(db: Session = Depends(get_db)):
     return controller.get_latest_prompt(db)
 
 
+@prompt_route.get("/get-latest-prompt/{project_id}", response_model=PromptResponseSchema)
+def get_latest_project_prompt(project_id: UUID, db: Session = Depends(get_db)):
+    return controller.get_latest_prompt(db, project_id)
+
+
 @prompt_route.put("/update-prompt/{prompt_id}", response_model=PromptResponseSchema)
 def update_prompt(prompt_id: UUID, body: PromptUpdateSchema, db: Session = Depends(get_db)):
     return controller.update_prompt(prompt_id, body, db)

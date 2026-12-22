@@ -40,8 +40,21 @@ def get_prompt(prompt_id: UUID, db: Session):
 
     return prompt
 
-def get_latest_prompt(db: Session):
-    prompt = db.query(Prompts_DocSummary).order_by(Prompts_DocSummary.created_at.desc()).first()
+def get_latest_prompt(db: Session, project_id: Optional[UUID] = None):
+    query = db.query(Prompts_DocSummary)
+    if project_id is not None:
+        project = db.query(Project).filter(
+            Project.id == project_id,
+            Project.is_active.is_(True),
+        ).first()
+        if not project:
+            raise HTTPException(status_code=404, detail="Active project not found")
+        query = query.filter(
+            Prompts_DocSummary.project_id == project_id,
+            Prompts_DocSummary.is_active.is_(True),
+        )
+
+    prompt = query.order_by(Prompts_DocSummary.created_at.desc()).first()
 
     if not prompt:
         raise HTTPException(status_code=404, detail="Prompt not found")
