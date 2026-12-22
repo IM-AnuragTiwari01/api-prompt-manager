@@ -14,12 +14,12 @@ app = FastAPI(title="Document Summarizer Agent")
 origins = [
     "http://localhost:5173",
     "https://ui-prompt-manager-b4zf.vercel.app",
-    "https://ui-prompt-manager-b4zf-7thy674iw.vercel.app",
 ]
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
+    allow_origin_regex=r"https://ui-prompt-manager-b4zf(?:-[a-z0-9]+)?\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
