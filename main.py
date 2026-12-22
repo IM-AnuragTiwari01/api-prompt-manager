@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.utils.db import Base, engine
 from src.users.router import user_route
 from src.prompt.router import prompt_route
+from src.projects.router import project_route
 
 Base.metadata.create_all(engine)
 
@@ -25,3 +26,4 @@ app.add_middleware(
 
 app.include_router(user_route)
 app.include_router(prompt_route)
+app.include_router(project_route)
